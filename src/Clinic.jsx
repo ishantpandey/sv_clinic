@@ -9,7 +9,7 @@ import { Brand, Book, External, Kicker } from './components/UI';
 
 function About() {
   return <section id="about" className="section sage"><div className="wrap two-col">
-    <figure className="editorial-photo"><img loading="lazy" src={photo('rehabilitation')} alt="Application of shoulder support tape during rehabilitation"/><figcaption>01 / 03 <span>Rehabilitation support</span></figcaption></figure>
+    <figure className="editorial-photo"><img loading="lazy" src={photo('rehabilitation')} alt="A therapist applying elastic tape to a shoulder"/><figcaption><span>Kinesiology taping</span></figcaption></figure>
     <div><Kicker>About the clinic</Kicker><h2>Care that starts<br/>with <em>listening.</em></h2>
       <p>At SV Physiotherapist, your visit starts with a conversation about the movements that matter to you. Dr. Jai Prakash Yadav works with you to understand your discomfort, daily routine and recovery goals.</p>
       <h3 className="list-title">Why choose SV Physiotherapist?</h3>
@@ -20,16 +20,21 @@ function About() {
 function Doctor() {
   return <section id="doctor" className="section"><div className="wrap doctor-panel">
     <div><Kicker>Meet your physiotherapist</Kicker><h2>Dr. Jai Prakash <em>Yadav.</em></h2><p className="designation">Physiotherapist · {clinic.name}</p>
-      <p>Bring your questions, from discomfort at your desk to getting back to a favourite activity. Dr. Yadav guides patients through their movement concerns and discusses practical next steps for care.</p>
+      <p>Dr. Yadav has {clinic.yearsOfExperience} years of experience in physiotherapy. Bring your questions, from discomfort at your desk to getting back to a favourite activity. He’ll discuss the next steps with you.</p>
       {[['Qualifications',clinic.qualifications],['Certifications',clinic.certifications],['Areas of specialization',clinic.specializations]].filter(([,items]) => items.length).map(([label,items]) => <p key={label}><strong>{label}:</strong> {items.join(', ')}</p>)}
       <Book/>
     </div><img loading="lazy" src={photo('doctor')} width="540" height="675" alt="Dr. Jai Prakash Yadav in clinic scrubs"/>
   </div></section>;
 }
 function Gallery() {
-  const photos=[['rehabilitation','Shoulder taping','Rehabilitation'],['hands-on','Hands-on back treatment','Treatment environment'],['equipment','Therapy equipment in use','Equipment']];
+  const photos = [
+    [photo('rehabilitation'), 'Elastic tape applied across the shoulder', 'Kinesiology taping'],
+    [photo('hands-on'), 'A practitioner applying pressure to the upper back by hand', 'Chiropractic manual therapy'],
+    [photo('equipment'), 'A handheld laser therapy device applied near the neck', 'Soft laser therapy'],
+    [`${import.meta.env.BASE_URL}img/hijama.jpg`, 'Cupping vessels placed on the upper back', 'Cupping therapy (Hijama)'],
+  ];
   return <section id="gallery" className="section gallery-section"><div className="wrap"><Kicker>Clinic gallery</Kicker><h2>A closer look at <em>care.</em></h2>
-    <div className="gallery">{photos.map(([image,alt,caption],i) => <figure key={image}><img loading="lazy" src={photo(image)} width="760" height="490" alt={alt}/><figcaption>0{i+1} / 03 <span>{caption}</span></figcaption></figure>)}</div>
+    <div className="gallery">{photos.map(([src,alt,caption]) => <figure key={src}><img loading="lazy" src={src} width="760" height="490" alt={alt}/><figcaption><span>{caption}</span></figcaption></figure>)}</div>
   </div></section>;
 }
 function Reviews() {

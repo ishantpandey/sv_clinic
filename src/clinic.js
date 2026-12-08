@@ -1,21 +1,22 @@
 export const clinic = {
   name: 'SV Physiotherapist',
   doctor: 'Dr. Jai Prakash Yadav',
+  yearsOfExperience: 5,
   phone: '088585 02455',
   internationalPhone: '+918858502455',
   address: 'Green Hills Resort, Pelhar, Vanotha Pada, Pelhar, Nalasopara East, Vasai-Virar, Maharashtra 401208, India.',
   hours: '',
   whatsapp: '918858502455',
-  googlePlaceId: '',
-  mapEmbed: '',
-  googleReviews: '',
+  googlePlaceId: 'ChIJBzngNQCp5zsRcW-xfkS5SgU',
+  mapEmbed: 'https://maps.google.com/maps?cid=381320822300700529&output=embed',
+  googleReviews: 'https://search.google.com/local/reviews?placeid=ChIJBzngNQCp5zsRcW-xfkS5SgU',
   qualifications: [],
   certifications: [],
   specializations: [],
   social: [],
 };
 
-const destination = encodeURIComponent(`${clinic.name}, ${clinic.address}`);
+const destination = encodeURIComponent(clinic.googlePlaceId ? clinic.name : `${clinic.name}, ${clinic.address}`);
 export const maps = {
   directions: `https://www.google.com/maps/dir/?api=1&destination=${destination}${clinic.googlePlaceId ? `&destination_place_id=${encodeURIComponent(clinic.googlePlaceId)}` : ''}`,
   listing: `https://www.google.com/maps/search/?api=1&query=${destination}${clinic.googlePlaceId ? `&query_place_id=${encodeURIComponent(clinic.googlePlaceId)}` : ''}`,

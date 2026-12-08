@@ -15,8 +15,8 @@ export default function Hero() {
     </div>
     <motion.div className="hero-art" initial={reduce ? false : {opacity:0, y:8}} animate={{opacity:1,y:0}} transition={{duration:.45}}>
       <div className="photo-outline"/><div className="dot-grid" aria-hidden="true"/>
-      <div className="hero-photo"><img src={photo('hands-on')} alt="Hands-on physiotherapy treatment for the upper back" width="1100" height="685" fetchPriority="high"/><span className="image-label"><i/> IN FOCUS &nbsp;/&nbsp; MANUAL THERAPY</span></div>
-      <a className="doctor-badge" href="#doctor"><img src={photo('portrait-small')} alt="" width="50" height="50"/><span><small>YOUR PHYSIOTHERAPIST</small><strong>{clinic.doctor}</strong><span>SV Physiotherapist</span></span><Stethoscope size={21}/></a>
+      <div className="hero-photo"><img src={photo('doctor')} alt={`${clinic.doctor} in clinic scrubs`} width="540" height="675" fetchPriority="high"/></div>
+      <a className="doctor-badge" href="#doctor"><span><small>YOUR PHYSIOTHERAPIST</small><strong>{clinic.doctor}</strong><span>SV Physiotherapist</span></span><Stethoscope size={21}/></a>
     </motion.div>
   </div></section>
   <div className="benefit-strip"><div className="wrap benefits">{benefits.map(([Icon,title,sub]) => <div key={title}><span className="benefit-icon"><Icon size={24} strokeWidth={1.5}/></span><span><strong>{title}</strong><small>{sub}</small></span></div>)}</div></div></>;
