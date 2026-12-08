@@ -1,70 +1,22 @@
-# Getting Started with Create React App
+# SV Physiotherapist
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive React and Vite frontend for Dr. Jai Prakash Yadav’s clinic. The site uses Tailwind CSS, Lucide icons, Framer Motion, self-hosted fonts and optimized photographs derived from the supplied image collection.
 
-## Available Scripts
+## Run locally
 
-In the project directory, you can run:
+Use Node 22.12 or newer. Run `npm ci`, then `npm run dev`. Run `npm test` for enquiry validation tests and `npm run build` for a static production bundle in `build/`. Serve the bundle with `npm run preview`. The relative Vite base supports subdirectory hosting.
 
-### `npm start`
+## Appointment enquiries
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Selecting a treatment pre-fills the appointment form. The patient reviews the enquiry before opening SMS or a configured WhatsApp chat, then sends it using their own app. No patient information is stored by the frontend. The website does not reserve appointments or imply that a message has been delivered. Phone contact remains available without a messaging app.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Before launch
 
-### `npm test`
+Configure verified details in [src/clinic.js](src/clinic.js):
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Confirm the clinic’s Google Place ID and exact entrance with the clinic. Set `googlePlaceId`, `mapEmbed` (the verified Google Maps embed URL), and `googleReviews` (the actual review listing). Without these, links and the map search by clinic name and full supplied address, not by verified coordinates.
+- WhatsApp chat is enabled in the appointment and contact sections. To change the destination, set `whatsapp` to the confirmed international number using digits only. Clearing it hides WhatsApp without affecting phone or SMS contact.
+- Enter confirmed opening `hours`, `qualifications`, `certifications`, `specializations` and approved `social` links (`{ label, url }`). Empty fields are not advertised.
+- No aggregate rating or patient quotes are published. Verify any future review count and rating against the live listing before publication.
+- Confirm image rights and patient permissions. The gallery illustrates treatment and equipment; add a verified clinic-interior photograph when available.
+- Test external map and review links after deployment. The existing ECR workflow is separate from the static build; use a configured static host or the existing `npm run deploy` Pages command for static publishing.

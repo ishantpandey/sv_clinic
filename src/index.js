@@ -1,6 +1,8 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
-import './index.css';
-import App from './App';
+import { createRoot } from 'react-dom/client';
+import '@fontsource-variable/manrope/wght.css';
+import '@fontsource-variable/inter/wght.css';
+import './clinic.css';
+import App from './Clinic.jsx';
 
-ReactDOM.render(<App/>,document.getElementById('root'));
+createRoot(document.getElementById('root')).render(React.createElement(App));
