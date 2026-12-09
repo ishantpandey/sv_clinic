@@ -1,4 +1,4 @@
-# SV Physiotherapist
+# SV Physiotherapy
 
 A responsive React and Vite frontend for Dr. Jai Prakash Yadav’s clinic. The site uses Tailwind CSS, Lucide icons, Framer Motion, self-hosted fonts and optimized photographs derived from the supplied image collection.
 
@@ -14,7 +14,7 @@ Selecting a treatment pre-fills the appointment form. The patient reviews the en
 
 Configure verified details in [src/clinic.js](src/clinic.js):
 
-- Maps links target the SV Physiotherapist business listing in Pelhar, not the nearby Green Hills Resort listing. If the clinic moves, update `googlePlaceId`, `mapEmbed`, and `googleReviews` together and confirm the new entrance.
+- Maps links target the clinic’s business listing in Pelhar, not the nearby Green Hills Resort listing. If the clinic moves, update `googlePlaceId`, `mapEmbed`, and `googleReviews` together and confirm the new entrance.
 - WhatsApp chat is enabled in the appointment and contact sections. To change the destination, set `whatsapp` to the confirmed international number using digits only. Clearing it hides WhatsApp without affecting phone or SMS contact.
 - Enter confirmed opening `hours`, `qualifications`, `certifications`, `specializations` and approved `social` links (`{ label, url }`). Empty fields are not advertised.
 - No aggregate rating or patient quotes are published. Verify any future review count and rating against the live listing before publication.

@@ -11,8 +11,8 @@ function About() {
   return <section id="about" className="section sage"><div className="wrap two-col">
     <figure className="editorial-photo"><img loading="lazy" src={photo('rehabilitation')} alt="A therapist applying elastic tape to a shoulder"/><figcaption><span>Kinesiology taping</span></figcaption></figure>
     <div><Kicker>About the clinic</Kicker><h2>Care that starts<br/>with <em>listening.</em></h2>
-      <p>At SV Physiotherapist, your visit starts with a conversation about the movements that matter to you. Dr. Jai Prakash Yadav works with you to understand your discomfort, daily routine and recovery goals.</p>
-      <h3 className="list-title">Why choose SV Physiotherapist?</h3>
+      <p>At {clinic.name}, your visit starts with a conversation about the movements that matter to you. Dr. Jai Prakash Yadav works with you to understand your discomfort, daily routine and recovery goals.</p>
+      <h3 className="list-title">Why choose {clinic.name}?</h3>
       <ul className="check-list">{['Personalized treatment plans', 'Patient-focused care', 'Rehabilitation guidance', 'Focus on mobility and recovery', 'A comfortable clinic environment'].map(s => <li key={s}><Check size={16}/>{s}</li>)}</ul>
     </div>
   </div></section>;
@@ -46,7 +46,7 @@ function Contact() {
     <address><MapPin size={20}/>{clinic.address}</address><a href={`tel:${clinic.internationalPhone}`}><Phone size={19}/>{clinic.phone}</a><p><Clock3 size={20}/>{clinic.hours || 'Call ahead to confirm opening hours.'}</p>
     {clinic.whatsapp && <External href={`https://wa.me/${clinic.whatsapp}`}>Contact on WhatsApp</External>}</div>
     <External className="btn primary" href={maps.directions}><Navigation size={16}/>Get Directions</External></div>
-    <div className="map-panel"><iframe title="Google Maps search for SV Physiotherapist at the supplied clinic address" src={maps.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/><p><MapPin size={15}/>{clinic.mapEmbed ? 'Clinic location' : 'Address-based map · Call to confirm the entrance'}</p></div>
+    <div className="map-panel"><iframe title={`Google Maps location for ${clinic.name}`} src={maps.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/><p><MapPin size={15}/>{clinic.mapEmbed ? 'Clinic location' : 'Address-based map · Call to confirm the entrance'}</p></div>
   </div></section>;
 }
 function Footer({onChoose}) {

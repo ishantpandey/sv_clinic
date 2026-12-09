@@ -1,5 +1,5 @@
 export const clinic = {
-  name: 'SV Physiotherapist',
+  name: 'SV Physiotherapy',
   doctor: 'Dr. Jai Prakash Yadav',
   yearsOfExperience: 5,
   phone: '088585 02455',
@@ -32,5 +32,9 @@ export const treatments = [
   ['Post-Surgical Rehabilitation', 'Rehabilitation', 'A step-by-step approach to movement within your surgical team’s guidance.'],
   ['Posture Correction', 'Movement care', 'Practical adjustments for the way you sit, stand and move throughout the day.'],
   ['Exercise Therapy', 'Movement care', 'Guided exercises tailored to your starting point, comfort and movement goals.'],
+  ['Paralysis Rehabilitation', 'Rehabilitation', 'Work on positioning, transfers and everyday movement at your own pace.'],
+  ['Sciatica Pain', 'Pain management', 'Discuss pain that travels down your leg and explore ways to make daily movement more comfortable.'],
+  ['IASTM', 'Movement care', 'Instrument-assisted soft tissue mobilization uses handheld tools to work on muscles and other soft tissues.'],
+  ['All Other Body Pain', 'Pain management', 'If your pain is not listed here, tell us where you feel it and which activities it affects.'],
 ];
 export const photo = name => `${import.meta.env.BASE_URL}care/${name}.jpg`;
